@@ -434,7 +434,7 @@ export function createProceduralExpansion(scene:Scene,map:ExpansionMapId,world:W
   root.metadata={proceduralMap:map,quality,landmarks};state={source:'procedural',map,quality,triangles,meshCount:meshes.length,textureBytes:grain.byteLength+128*64*3+lunarTextureBytes,collisionCount:world.worldSolids().length,landmarks};
  }
  build('medium');scene.onDisposeObservable.addOnce(release);
- return {setRackSeed(seed:number){if(!snow&&rackSeed!==seed){rackSeed=seed;build(state.quality,true);}},setQuality(value:boolean){high=value;build(high?'high':low?'low':'medium');},setPerformanceLow(value:boolean){low=value;build(high?'high':low?'low':'medium');},syncDoors(){},setSheltered(value:boolean){
+ return {setRackSeed(seed:number){if(!snow&&rackSeed!==seed){rackSeed=seed;build(state.quality,true);}},setQuality(value:boolean){high=value;build(low?'low':high?'high':'medium');},setPerformanceLow(value:boolean){low=value;build(low?'low':high?'high':'medium');},syncDoors(){},setSheltered(value:boolean){
   if(value===sheltered)return;
   sheltered=value;
   for(const mesh of meshes)if(mesh.metadata.indoor)mesh.applyFog=!value;

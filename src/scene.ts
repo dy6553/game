@@ -7,6 +7,7 @@ import {snowWeather,inWeatherRange,newWeatherSeed,snowDaylight} from './snow-wea
 import {rangedDamage} from './weapon-range.ts';
 import {viewmodelPose} from './viewmodel-motion.ts';
 import {createWayfindingSigns} from './wayfinding-signs.ts';
+import {createMapWayfinding} from './map-wayfinding.ts';
 import {stanceStats,type Stance} from './stance.ts';
 import {createRemoteModels,type RemoteModel} from './remote-models.ts';
 import {createHarborMapArt,type HarborArtSource} from './harbor-map-art.ts';
@@ -617,6 +618,9 @@ export function createHarborScene(engine: Engine,options:{weatherSeed?:number;ra
       BUILDINGS, () => doors, shadows)
     : undefined;
   if(!expansion)createWayfindingSigns(scene,geometry);
+  // Add finish after legacy art capture, so decoration never becomes a shot collider.
+  const mapWayfinding=createMapWayfinding(scene,options.map??'harbor',geometry);
+  mapWayfinding.setQuality('high');
   const targets = [{ x: 0, z: 32 }, { x: -25, z: 12 }, { x: 25, z: 12 }].map((p, index) => {
     const root=new TransformNode(`target-root-${index}`,scene);
     const targetMat = material(`target-${index}`, '#da8d61', '#543524');
@@ -1088,10 +1092,11 @@ export function createHarborScene(engine: Engine,options:{weatherSeed?:number;ra
     setShadows(enabled:boolean){requestedShadows=enabled;scene.shadowsEnabled=enabled&&!lowPerformance;},
     setSnowfall(enabled:boolean){snowfallEnabled=enabled;if(!enabled)snowfall?.stop();},
     snowfallState:()=>snowfall?.state()??null,
-    setPerformanceLow(enabled:boolean){if(lowPerformance===enabled)return;lowPerformance=enabled;syncEffectQuality();snowfall?.setLow(enabled);if(enabled&&proceduralArt)snowfall?.stop();scene.shadowsEnabled=requestedShadows&&!enabled;botEffects.setReduced(reducedShots||enabled);atmosphere.setLow(enabled);const loading=mapArt?.setPerformanceLow(enabled);applySurfaceQuality();return loading;},
+    mapWayfindingState:()=>mapWayfinding.stats(),
+    setPerformanceLow(enabled:boolean){if(lowPerformance===enabled)return;lowPerformance=enabled;mapWayfinding.setQuality(enabled?'low':onlineQualityHigh?'high':'medium');syncEffectQuality();snowfall?.setLow(enabled);if(enabled&&proceduralArt)snowfall?.stop();scene.shadowsEnabled=requestedShadows&&!enabled;botEffects.setReduced(reducedShots||enabled);atmosphere.setLow(enabled);const loading=mapArt?.setPerformanceLow(enabled);applySurfaceQuality();return loading;},
     setQuality(high:boolean){
       snowfall?.setQuality(high);
-      onlineQualityHigh=high;syncEffectQuality();for(const r of remotes.values())r.fx.setQuality(high);atmosphere.setQuality(high);robotImpact.setQuality(high);for(const rig of botRigs.slice(1))rig.fx.setQuality(high);
+      onlineQualityHigh=high;mapWayfinding.setQuality(lowPerformance?'low':high?'high':'medium');syncEffectQuality();for(const r of remotes.values())r.fx.setQuality(high);atmosphere.setQuality(high);robotImpact.setQuality(high);for(const rig of botRigs.slice(1))rig.fx.setQuality(high);
       if(mapArt&&!expansion)setHarborSky(high);
       const mapSize=high?2048:1024;if(shadows.mapSize!==mapSize)shadows.mapSize=mapSize;
       applySurfaceQuality();

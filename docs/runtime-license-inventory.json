@@ -18,7 +18,7 @@
   },
   {
     "name": "@better-auth/core",
-    "version": "1.7.19",
+    "version": "1.7.18",
     "license": "MIT",
     "notices": [
       "node_modules/@better-auth/core/LICENSE.md"
@@ -50,7 +50,7 @@
   },
   {
     "name": "@better-auth/oauth-provider",
-    "version": "1.7.19",
+    "version": "1.7.18",
     "license": "MIT",
     "notices": [
       "node_modules/@neon/auth/node_modules/@better-auth/oauth-provider/LICENSE.md"
@@ -66,7 +66,7 @@
   },
   {
     "name": "better-auth",
-    "version": "1.7.19",
+    "version": "1.7.18",
     "license": "MIT",
     "notices": [
       "node_modules/@neon/auth/node_modules/better-auth/LICENSE.md"
@@ -74,7 +74,7 @@
   },
   {
     "name": "@better-auth/drizzle-adapter",
-    "version": "1.7.19",
+    "version": "1.7.18",
     "license": "MIT",
     "notices": [
       "node_modules/@neon/auth/node_modules/better-auth/node_modules/@better-auth/drizzle-adapter/LICENSE.md"
@@ -82,7 +82,7 @@
   },
   {
     "name": "@better-auth/kysely-adapter",
-    "version": "1.7.19",
+    "version": "1.7.18",
     "license": "MIT",
     "notices": [
       "node_modules/@neon/auth/node_modules/better-auth/node_modules/@better-auth/kysely-adapter/LICENSE.md"
@@ -90,7 +90,7 @@
   },
   {
     "name": "@better-auth/memory-adapter",
-    "version": "1.7.19",
+    "version": "1.7.18",
     "license": "MIT",
     "notices": [
       "node_modules/@neon/auth/node_modules/better-auth/node_modules/@better-auth/memory-adapter/LICENSE.md"
@@ -98,7 +98,7 @@
   },
   {
     "name": "@better-auth/mongo-adapter",
-    "version": "1.7.19",
+    "version": "1.7.18",
     "license": "MIT",
     "notices": [
       "node_modules/@neon/auth/node_modules/better-auth/node_modules/@better-auth/mongo-adapter/LICENSE.md"
@@ -106,7 +106,7 @@
   },
   {
     "name": "@better-auth/prisma-adapter",
-    "version": "1.7.19",
+    "version": "1.7.18",
     "license": "MIT",
     "notices": [
       "node_modules/@neon/auth/node_modules/better-auth/node_modules/@better-auth/prisma-adapter/LICENSE.md"
@@ -114,7 +114,7 @@
   },
   {
     "name": "@better-auth/telemetry",
-    "version": "1.7.19",
+    "version": "1.7.18",
     "license": "MIT",
     "notices": [
       "node_modules/@neon/auth/node_modules/better-auth/node_modules/@better-auth/telemetry/LICENSE.md"

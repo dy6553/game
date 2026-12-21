@@ -185,7 +185,7 @@ While redistributing the Work or Derivative Works thereof, You may choose to off
 
 ========================================================================
 
-@better-auth/core 1.7.19
+@better-auth/core 1.7.18
 Declared license: MIT
 
 --- LICENSE.md ---
@@ -481,7 +481,7 @@ Declared license: Apache-2.0
 
 ========================================================================
 
-@better-auth/oauth-provider 1.7.19
+@better-auth/oauth-provider 1.7.18
 Declared license: MIT
 
 --- LICENSE.md ---
@@ -538,7 +538,7 @@ SOFTWARE.
 
 ========================================================================
 
-better-auth 1.7.19
+better-auth 1.7.18
 Declared license: MIT
 
 --- LICENSE.md ---
@@ -566,7 +566,7 @@ DEALINGS IN THE SOFTWARE.
 
 ========================================================================
 
-@better-auth/drizzle-adapter 1.7.19
+@better-auth/drizzle-adapter 1.7.18
 Declared license: MIT
 
 --- LICENSE.md ---
@@ -594,7 +594,7 @@ DEALINGS IN THE SOFTWARE.
 
 ========================================================================
 
-@better-auth/kysely-adapter 1.7.19
+@better-auth/kysely-adapter 1.7.18
 Declared license: MIT
 
 --- LICENSE.md ---
@@ -622,7 +622,7 @@ DEALINGS IN THE SOFTWARE.
 
 ========================================================================
 
-@better-auth/memory-adapter 1.7.19
+@better-auth/memory-adapter 1.7.18
 Declared license: MIT
 
 --- LICENSE.md ---
@@ -650,7 +650,7 @@ DEALINGS IN THE SOFTWARE.
 
 ========================================================================
 
-@better-auth/mongo-adapter 1.7.19
+@better-auth/mongo-adapter 1.7.18
 Declared license: MIT
 
 --- LICENSE.md ---
@@ -678,7 +678,7 @@ DEALINGS IN THE SOFTWARE.
 
 ========================================================================
 
-@better-auth/prisma-adapter 1.7.19
+@better-auth/prisma-adapter 1.7.18
 Declared license: MIT
 
 --- LICENSE.md ---
@@ -706,7 +706,7 @@ DEALINGS IN THE SOFTWARE.
 
 ========================================================================
 
-@better-auth/telemetry 1.7.19
+@better-auth/telemetry 1.7.18
 Declared license: MIT
 
 --- LICENSE.md ---

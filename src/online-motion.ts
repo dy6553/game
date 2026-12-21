@@ -34,7 +34,9 @@ export function createOnlineMotion(onCorrection:(meters:number)=>void=()=>{}){
   },
   sent(seq:number,command:Move){if(active){pending.push({seq,command:{...command},elapsed:0});if(pending.length>40)pending.shift();}},
   advance(dt:number,command:Move,connected=true):Point{
-   const elapsed=Math.max(0,Math.min(Number.isFinite(dt)?dt:0,.1));age+=elapsed;
+   // Snapshot freshness follows real time, even when simulation catch-up is capped.
+   const frameElapsed=Math.max(0,Number.isFinite(dt)?dt:0);age+=frameElapsed;
+   const elapsed=Math.min(frameElapsed,.1);
    if(me){
     if(!connected||age>.5){snap(me);active=false;}
     else if(active){

@@ -144,3 +144,23 @@ body.at-home #weather-notice,body.results-open #weather-notice,.comparing #weath
 #oxygen-guide-arrow{display:inline-block;flex:none}
 
 #eclipse-clock:not([hidden]){display:block;margin-top:4px;color:#ffe3ad;font-size:11px;font-variant-numeric:tabular-nums}
+
+/* Lobby navigation remains touch-sized even on short landscape screens.
+   Only the lobby changes here; battlefield gestures and control positions stay intact. */
+.shooter-lobby :is(button,summary):focus-visible,.game-choice-panel button:focus-visible,.environment-card :is(button,input):focus-visible{outline:2px solid var(--ui-gold);outline-offset:3px}
+.shooter-lobby .lobby-side,.shooter-lobby .lobby-match-dock{scroll-padding-block:8px}
+@media(pointer:coarse){
+ .home-screen.home-lobby.shooter-lobby{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ .shooter-lobby .lobby-nav button,.shooter-lobby .lobby-header-actions button,.shooter-lobby .home-map-setting .game-choice-trigger,.shooter-lobby .growth-card summary{min-height:44px}
+ .shooter-lobby .growth-card summary{display:flex;align-items:center}
+ .shooter-lobby .lobby-header-actions{flex-shrink:0}
+ .environment-card>header>button,.environment-card [role=tab]{min-height:44px}
+}
+/* The selection already names the mode. Keep its repeated summary from pushing
+   the two configuration controls underneath the sticky start button on phones. */
+@media(pointer:coarse) and (orientation:landscape) and (max-height:420px){.shooter-lobby .home-mode-summary{display:none}}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:420px){
+ .shooter-lobby .home-map-setting label{font-size:0;line-height:0;gap:0}
+ .shooter-lobby .home-map-setting .game-choice-trigger{font-size:12px;line-height:1.4}
+ .shooter-lobby .home-match-settings{margin-top:7px}
+}

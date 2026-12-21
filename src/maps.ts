@@ -1,8 +1,8 @@
 export const MAPS={
- harbor:{name:'항구 지구',description:'도심 골목과 옥상을 오가는 야간 전투',level:1},
- factory:{name:'폐공장',description:'다층 공장과 산업 엄폐물',level:3},
- snow:{name:'설원 연구소',description:'이글루 관측소와 아치 연구동 · 주기적 폭설',level:3},
- moon:{name:'달 기지',description:'크레이터와 착륙장 · 외곽 산소 쉼터',level:3},
+ harbor:{name:'항구 지구',description:'큰길과 골목을 연결하는 항구 · 건물 표지로 입구·옥상 찾기',level:1},
+ factory:{name:'폐공장',description:'색·번호로 구분한 생산동 · 중앙 통로와 양옆 우회로',level:3},
+ snow:{name:'설원 연구소',description:'중앙 이글루와 아치 연구동 · 폭설 전에 입구 표지 확인',level:3},
+ moon:{name:'달 기지',description:'거주동과 연결 통로 · 산소가 부족하면 쉼터 입구로',level:3},
 } as const;
 export type MapId=keyof typeof MAPS;
 export type ExpansionMapId='snow'|'moon';
